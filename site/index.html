@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f8f7">
+<title>我的学习中心</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="line"><img src="mark.svg" alt=""><h1>学习中心</h1></div><span id="status">在线</span></header>
+<a id="hero"><img src="book.svg" alt=""><section><small id="hint"></small><h2 id="title"></h2><p id="subtitle"></p><b id="start"></b></section></a>
+<div class="summary">
+<div><strong id="total"></strong><span>题目总数</span></div>
+<div><strong id="done"></strong><span>已答题目</span></div>
+<div><strong id="wrong"></strong><span>当前错题</span></div>
+</div>
+<label><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="search" aria-label="搜索学习内容" placeholder="搜索题库、科目…"></label>
+<nav class="tabs"><button>全部</button><button>最近学习</button><button>我的收藏</button></nav>
+<div id="list"></div>
+<footer>学习记录仅保存在当前浏览器</footer>
+</main>
+<script src="library.js"></script>
+<script src="app.js"></script>
+</body></html>

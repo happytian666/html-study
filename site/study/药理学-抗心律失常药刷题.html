@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f6f6"><title>抗心律失常药 · 刷题</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#1b3036;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--teal:#006e62;--line:#dfe7e7;--sub:#60767a;--mint:#e4f4ef;--err:#b23e31;--peach:#fff1ed;--size:18px}
+button,select,textarea,input{color:inherit;font:inherit}button,select{cursor:pointer;touch-action:manipulation;background:white;border:1px solid var(--line);border-radius:10px;padding:10px 16px;transition:background .13s,border .13s}button{font-weight:550;display:inline-flex;align-items:center;gap:7px;justify-content:center}button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #57b8aa;outline-offset:2px}
+@media(hover:hover){button:enabled:hover,select:hover{background:#f1f9f7;border-color:#95bfb9}button.primary:enabled:hover{background:#00594e}}
+header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1140px;margin:auto;padding:0 28px}.flex,.row,nav,.tools,.navbtns{display:flex;align-items:center;gap:10px}.row{justify-content:space-between}.head{height:80px}h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:750}.logo{height:40px;width:40px;background:var(--teal);border-radius:13px;padding:4px;color:#fff}.count{color:var(--sub);font-size:14px;margin-left:4px}.mode,.plain{background:transparent;border:1px solid transparent;padding:8px 12px;color:var(--sub);border-radius:9px}.mode.on{background:var(--mint);color:var(--teal)}.mode small{font-variant-numeric:tabular-nums;font-size:12px}svg{width:18px;height:18px;flex:none;display:inline-block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools{padding:24px 0 18px;justify-content:space-between}.tools select,.tools button{font-size:14px;height:42px;padding:7px 12px}.filters{flex-wrap:wrap}.tools .active{color:var(--teal);border-color:#82bcb3;background:#edf9f5}
+main{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:20px;align-items:start;margin-bottom:40px}.box,dialog{border:1px solid var(--line);background:white;border-radius:18px;box-shadow:0 3px 12px #1f494805}
+#quiz{padding:28px 32px 24px;min-width:0}.label{color:var(--teal);background:var(--mint);border-radius:7px;display:inline-block;font-weight:650;font-size:14px;padding:4px 10px}.num{font-size:16px;color:var(--sub);font-variant-numeric:tabular-nums}.num b{font-size:19px;color:#1b3036}.star{font-size:14px;padding:6px 9px}.star.yes,.mark{color:#a56600}.yes svg{fill:#ffce68;stroke:#b07b1b}
+h2{font-size:calc(var(--size) + 3px);line-height:1.68;font-weight:650;margin:20px 0 25px;overflow-wrap:anywhere}.options{display:grid;gap:12px}.opt{display:flex;width:100%;justify-content:flex-start;gap:14px;text-align:left;line-height:1.65;padding:13px 16px;font-size:var(--size);font-weight:400;border-radius:12px;min-height:59px;overflow-wrap:anywhere}.opt:disabled{opacity:1}.letter{background:#f2f5f5;border-radius:8px;display:grid;place-items:center;color:#50676c;width:32px;height:32px;font-weight:650;font-size:16px;flex:none}.opt svg{margin-left:auto}.opt.chosen,.opt.right,.right{background:#ecf8f4;border-color:#58a894;color:#006655}.opt.right .letter,.opt.chosen .letter{color:white;background:var(--teal)}.opt.bad,.bad{background:var(--peach);color:var(--err);border-color:#efa893}.bad .letter{background:#c65341;color:white}.primary{background:var(--teal);color:white;border-color:var(--teal);min-width:108px}
+.foot{border-top:1px solid #e7eeee;margin-top:26px;padding-top:20px;flex-wrap:wrap}.foot button{min-height:46px}.primary svg{width:16px}.aside{padding:22px}.aside h3,dialog h3{margin:0;font-size:16px}.summary{display:flex;align-items:center;text-align:center;justify-content:space-around;margin:20px 0 17px}.summary b{display:block;line-height:1.25;font-size:24px;font-variant-numeric:tabular-nums}.summary span{font-size:13px;color:var(--sub)}.green{color:var(--teal)}.red{color:var(--err)}.track{height:6px;border-radius:9px;background:#eaf0f0;display:flex;overflow:hidden}.track i{background:#138d79}.track u{background:#e88876}.thin{font-size:13px;color:var(--sub);margin-top:9px}.aside hr{border:0;border-top:1px solid var(--line);margin:21px 0 16px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.cell{font:550 14px/1.1 "Segoe UI",sans-serif;position:relative;padding:0;height:37px;background:#f3f6f6;border-radius:8px;border:1px solid transparent}.cell.right{background:var(--mint)}.cell.bad{background:var(--peach)}.cell.here{border-color:var(--teal);outline:1px solid var(--teal);outline-offset:0}.cell.fav:after{content:"";position:absolute;right:3px;top:3px;border-radius:50%;background:#df971f;width:5px;height:5px}.pager button{padding:4px 8px}.pager{gap:4px}.caption{color:var(--sub);font-size:13px}.aside .end{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.link{border:0;background:transparent;color:var(--teal);font-size:13px;padding:6px 0}
+.result{border-radius:12px;padding:17px 19px;background:#f5f8f8;margin-top:20px;font-size:var(--size);line-height:1.75;overflow-wrap:anywhere}.result p{margin:6px 0 0;white-space:pre-line}.result h3{font-size:15px;margin:15px 0 0;color:var(--teal)}.result strong{font-size:16px}.result .caption{margin:12px 0 0}.draft{width:100%;resize:vertical;min-height:125px;line-height:1.75;font-size:var(--size);border-radius:12px;border:1px solid var(--line);padding:15px;background:#fafcfc}.empty{text-align:center;padding:64px 6px}.empty button{margin-top:15px}.empty p{color:var(--sub)}.self{margin-top:18px;display:flex;gap:10px}.self button{flex:1}.help{margin-top:16px;color:#667b7e;line-height:2;font-size:13px;text-align:center}.empty svg{color:var(--teal);width:42px;height:42px}.small{font-size:13px;color:var(--sub)}.mutebtn{font-size:14px;padding:7px 12px}.fold{display:none}dialog{width:min(465px,94%);padding:24px;color:inherit;max-height:82vh}dialog::backdrop{background:#112e3480}dialog .grid{grid-template-columns:repeat(6,1fr)}dialog input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin:14px 0}.list{max-height:49vh;overflow:auto}.list button{display:flex;text-align:left;width:100%;justify-content:flex-start;border:none;padding:10px;font-weight:400}.list b{color:var(--teal)}#warn{color:var(--err);text-align:center;font-size:13px}.star svg{width:20px;height:20px} [hidden]{display:none!important}
+@media(max-width:880px){.wrap{padding:0 18px}main{grid-template-columns:minmax(0,1fr)}.aside,.help{display:none}.fold{display:inline-flex}.tools{padding:15px 0}.head{height:68px}.tools .flex{gap:6px}.mode{padding:7px 8px}nav{gap:3px}.count{display:none}.tools button,.tools select{padding:6px 8px}.tools{gap:6px}.navbtns{gap:6px}.bar{display:flex}.bar.track{margin-top:15px;height:4px}}
+@media(max-width:640px){.wrap{padding:0 12px}.head{height:auto;flex-wrap:wrap;gap:8px;padding:14px 0 9px}h1{font-size:20px}.logo{height:34px;width:34px;border-radius:10px}.count{display:inline}.head nav{width:100%;justify-content:space-between}.mode{font-size:14px;gap:5px;flex:1;padding:7px 2px}.mode svg{width:16px}.tools{flex-wrap:wrap;padding:12px 0}.tools .flex{width:100%}.tools select{flex:1;width:44%;min-width:0}.tools .navbtns{justify-content:space-between;width:100%}.tools button,.tools select{height:38px;font-size:14px}.navbtns button{flex:1}.tools .plain{border-color:var(--line);background:white}#quiz{padding:16px;border-radius:14px}h2{font-size:calc(var(--size) + 1px);margin:16px 0 18px}.opt{padding:11px;min-height:52px;font-size:calc(var(--size) - 1px);gap:10px}.letter{width:28px;height:28px;font-size:14px}.foot{gap:8px;margin-top:20px;padding-top:16px}.foot button{padding:9px 11px;min-width:0;font-size:14px}.foot .flex{gap:6px}.result{padding:14px;font-size:calc(var(--size) - 1px)}.options{gap:10px}.small{font-size:12px}.label{font-size:13px}.star{font-size:13px}.self button{padding:10px 6px}dialog{padding:17px}}
+
+.where{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--sub);margin:14px 0 0}
+.where span:first-child{color:var(--teal);font-weight:600}
+h2{margin-top:11px}
+.opt.chosen,.opt.chosen:hover{background:#edf4ff;border-color:#668ac1;color:#1d497b}.opt.chosen .letter{background:#345f96}
+.pendingdot{margin-left:auto;width:13px;height:13px;border:3.5px solid #345f96;border-radius:50%;flex:none}
+.tools .filters{flex-wrap:nowrap;min-width:0}#topic{justify-content:flex-start;max-width:440px;min-width:0}#topic span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#topic i{font:18px/1 sans-serif;color:var(--sub);margin:-6px 0 0 auto}
+.course{width:min(550px,96vw);max-height:90vh}.booktop{margin:9px 0 6px}.booktop button{border:0;background:var(--mint);color:var(--teal);padding:7px 10px;font-size:14px}
+.syllabus{max-height:60vh;overflow:auto;overscroll-behavior:contain;padding:0 7px 5px 0}.syllabus h4{margin:14px 0 4px;font-size:14px;color:var(--teal);font-weight:600}
+.heading{margin:7px 0 0;border-top:1px solid var(--line);padding:7px 5px 4px}.heading .link{gap:0}.heading svg{width:15px}.unit{display:grid;grid-template-columns:78px minmax(0,1fr) 50px;width:100%;text-align:left;padding:10px 7px;border-color:transparent;line-height:1.45;font-weight:400}.unit small{color:var(--sub);font-variant-numeric:tabular-nums}.unit small:last-child{text-align:right}.unit.active{color:var(--teal);background:var(--mint);font-weight:600}
+.nextline{text-align:right;margin-top:12px}.nextline button{text-align:left}
+@media(max-width:960px){#topic{max-width:345px}}
+@media(max-width:790px){#topic{max-width:275px}.tools .navbtns{flex:none}}
+@media(max-width:690px){.tools{flex-wrap:wrap}.tools .navbtns{width:100%;justify-content:space-between}.tools .filters{width:100%}#topic{max-width:none;flex:1}#type{flex:none;width:100px}.unit{grid-template-columns:64px minmax(0,1fr) 41px;gap:5px;font-size:14px}.heading{font-size:14px}.where{font-size:12px}.foot button{padding:9px 7px}.foot .plain svg{display:none}.foot{flex-wrap:nowrap}.foot .flex{gap:6px}.foot .primary{padding-inline:15px}.foot button{white-space:nowrap}.opt{gap:9px}.course{padding:14px}.syllabus h4{font-size:13px}}@media(max-width:360px){.foot svg{display:none}.foot .primary{padding-inline:10px}.foot button{font-size:13px}.foot{gap:2px}.unit{grid-template-columns:55px minmax(0,1fr) 36px}}
+[hidden]{display:none!important}#quiz h2{white-space:pre-line;overflow-wrap:anywhere}.unit{grid-template-columns:38px minmax(0,1fr) 52px}.result p{overflow-wrap:anywhere}.en{color:var(--sub);font-size:15px;line-height:1.6;margin:-8px 0 16px}.en summary{cursor:pointer;font-size:13px;color:var(--teal)}h2{text-wrap:pretty}</style></head><body>
+<header><div class="wrap"><div class="row head"><div class="flex"><svg class="logo" viewBox="0 0 36 36"><path d="M2 20h6l3-5 4 13L20 6l4 18 4-7 2 3h4" stroke-width="2.5"/></svg><h1>抗心律失常药</h1><span class="count" id="count"></span></div><nav id="modes"></nav></div></div></header>
+<div class="wrap"><div id="warn"></div><div class="tools"><div class="flex filters"><button id="topic" data-act="course" aria-label="按专题练习"></button><select aria-label="题型" id="type" hidden></select></div><div class="navbtns" id="menu"></div></div>
+<main><section class="box" id="quiz"></section><div><aside id="side" class="box aside"></aside><div class="help">A–E 选择　Enter 提交　← → 切题</div></div></main>
+</div><dialog id="modal"></dialog>
+<script>
+const data=[{"id": 1, "q": "关于抗心律失常药的叙述，下列哪项正确\n（原题英文：Which one of the following statements about antiarrhythmic drugs is correct?）", "b": ["可通过把单向阻滞变为双向阻滞而发挥作用", "常使心输出量增加", "本类药物不良反应均轻微", "均影响细胞膜的 K⁺ 通道", "对房性与室性心律失常同样有效"], "a": "A", "e": "奎尼丁、利多卡因等阻滞 Na⁺ 通道后，可使缺血区的单向传导阻滞变为双向阻滞，从而中止折返激动，这是抗心律失常药的核心机制之一。B 错——多数药有负性肌力作用，可使心输出量减少；C 错——本类不良反应普遍而严重（致心律失常、肺与甲状腺毒性、狼疮样综合征等）；D 错——Ⅰ类、Ⅳ类不以 K⁺ 通道为主靶；E 错——利多卡因只对室性有效，维拉帕米主要用于室上性。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 2, "q": "下列药物与其作用机制的配对，除哪一项外均正确\n（原题英文：All of the following mechanisms of action correctly match a drug except:）", "b": ["奎尼丁——阻滞 Na⁺ 通道", "利多卡因——阻滞 Na⁺ 通道", "维拉帕米——阻滞 Ca²⁺ 通道", "普萘洛尔——阻断 β 肾上腺素受体", "普鲁卡因胺——阻滞 K⁺ 通道"], "a": "E", "e": "普鲁卡因胺属ⅠA 类，主阻滞 Na⁺ 通道（中度），其延长 APD 是继发抑制 K⁺ 电流的次要作用，把它归为\"阻滞 K⁺ 通道\"药（Ⅲ类）是错误的。A、B（ⅠA、ⅠB 均阻 Na⁺ 通道）、C（Ⅳ类）、D（Ⅱ类）配对正确。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 3, "q": "重度阻滞钠通道的抗心律失常药", "b": ["胺碘酮", "维拉帕米", "妥卡尼", "氟卡尼", "美西律"], "a": "D", "e": "ⅠC 类（氟卡尼、普罗帕酮）重度阻滞 Na⁺ 通道，明显降低 0 相上升速率与传导速度，对 APD 几乎无影响。ⅠA（奎尼丁）中度阻滞，ⅠB（利多卡因、美西律、妥卡尼）轻度阻滞；胺碘酮属Ⅲ类，维拉帕米属Ⅳ类。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 4, "q": "细胞外 K⁺ 浓度较高时能减慢传导，K⁺ 降低时能加速传导的药物是", "b": ["索他洛尔", "利多卡因", "丙吡胺", "氟卡尼", "胺碘酮"], "a": "B", "e": "这是利多卡因的特征性双向作用：细胞外高钾（缺血、心梗区部分除极）时抑制 0 相 Na⁺ 内流而减慢传导，使单向阻滞变为双向阻滞以中止折返；低钾时促进 3 相 K⁺ 外流、使最大舒张电位上移而加速传导。氟卡尼（ⅠC）在任何钾浓度下均明显减慢传导，胺碘酮、索他洛尔以延长复极为主。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 5, "q": "可轻度抑制 0 相 Na⁺ 内流，促进复极过程及 4 相 K⁺ 外流，相对延长有效不应期，改善传导，而消除单向阻滞和折返的抗心律失常药", "b": ["利多卡因", "普罗帕酮", "普萘洛尔", "胺碘酮", "维拉帕米"], "a": "A", "e": "缩短 APD 且缩短更甚于 ERP，因而\"相对延长 ERP\"，并在低钾、部分除极时改善传导——这是ⅠB 类的电生理画像，代表药利多卡因。普罗帕酮为ⅠC（明显减慢传导、APD 不变），普萘洛尔为Ⅱ类，胺碘酮为Ⅲ类（延长 APD），维拉帕米为Ⅳ类。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 6, "q": "选择性降低浦氏纤维自律性，缩短 APD 的药物是", "b": ["利多卡因", "奎尼丁", "普鲁卡因胺", "普萘洛尔", "胺碘酮"], "a": "A", "e": "利多卡因抑制浦氏纤维 4 相 Na⁺ 内流并促进 K⁺ 外流，使自律性下降、APD 缩短（对窦房结几乎无影响，仅在其功能失常时才抑制）。奎尼丁、普鲁卡因胺（ⅠA）与胺碘酮（Ⅲ类）均延长 APD；普萘洛尔主要降低窦房结、心房自律性而不缩短 APD。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 7, "q": "能减弱心肌收缩力、延长 APD 和 ERP 的药物是", "b": ["奎尼丁", "利多卡因", "美西律", "苯妥英钠", "妥卡尼"], "a": "A", "e": "ⅠA 类奎尼丁阻滞 Na⁺ 与 K⁺ 通道，延长 APD 与 ERP，并因抑制 2 相 Ca²⁺ 内流而直接减弱心肌收缩力。B～E 全属ⅠB 类，均缩短 APD 且对收缩力影响小。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 8, "q": "能阻断 α 受体而扩张血管，降低血压，并能减弱心肌收缩力的抗心律失常药", "b": ["普鲁卡因胺", "丙吡胺", "奎尼丁", "苯妥英钠", "普罗帕酮"], "a": "C", "e": "奎尼丁兼有 α 受体阻断（扩血管、降压，静注过快尤著）、负性肌力（抑制 Ca²⁺ 内流）与抗胆碱三大附加作用，构成其\"降压＋心肌抑制\"的毒性基础。丙吡胺也有负性肌力，但以抗胆碱作用突出而无明显 α 阻断；普鲁卡因胺、苯妥英钠对 α 受体影响小。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 9, "q": "对普萘洛尔的抗心律失常作用，下述哪一项是错误的", "b": ["阻断 β 受体", "降低儿茶酚胺所致的自律性升高", "促进房室结传导", "延长房室结的 ERP", "降低窦房结的自律性"], "a": "C", "e": "普萘洛尔阻断 β 受体、抑制 4 相 Na⁺ 内流（大剂量尚有膜稳定作用），结果是减慢而非促进房室结传导，并延长其 ERP；同时降低儿茶酚胺所致的窦房结与浦氏纤维自律性升高。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 10, "q": "胺碘酮对心肌的作用不存在", "b": ["阻滞 K⁺ 通道", "阻滞 Na⁺ 通道", "阻滞 Ca²⁺ 通道", "阻滞 β 受体", "阻滞 M 受体"], "a": "E", "e": "胺碘酮为Ⅲ类药，主阻滞 K⁺ 通道（延长 APD 与 ERP），兼有阻滞 Na⁺、Ca²⁺ 通道及非竞争性阻断 α、β 受体的\"广谱\"特性，但对 M 受体无作用。", "t": "单选", "s": 0, "g": "抗心律失常药"}, {"id": 11, "q": "常用于抗心律失常的局麻药是", "b": ["普鲁卡因", "罗哌卡因", "利多卡因", "丁卡因", "布比卡因"], "a": "C", "e": "利多卡因静脉给药可抑制浦肯野纤维的 Na⁺内流、促进 K⁺外流，缩短动作电位时程与有效不应期，相对延长有效不应期，是急性心肌梗死所致室性心律失常的首选药，其抗心律失常作用与局麻作用同源（都是阻 Na⁺通道）。普鲁卡因（A）无此用途，其衍生物普鲁卡因胺才是抗心律失常药；丁卡因（D）、布比卡因（E）、罗哌卡因（B）心脏毒性大，禁止静脉用于抗心律失常。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 12, "q": "治疗窦性心动过速的首选药是", "b": ["奎尼丁", "美西律", "普萘洛尔", "苯妥英钠", "索他洛尔"], "a": "C", "e": "窦性心动过速多因交感张力过高（甲亢、焦虑、运动、心衰）所致，普萘洛尔阻断心脏 β₁ 受体、降低窦房结 4 相自动除极速率，为首选。奎尼丁、美西律、苯妥英钠主要用于室性心律失常；索他洛尔虽能减慢心率但明显延长 APD，有致尖端扭转型室速之虞，不作首选。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 13, "q": "对阵发性室上性心动过速，首选", "b": ["硝苯地平", "苄普地尔", "尼卡地平", "尼索地平", "维拉帕米"], "a": "E", "e": "阵发性室上速多经房室结折返，维拉帕米延长房室结 ERP、减慢传导，静脉注射可迅速终止发作，为经典首选（现临床亦常用腺苷）。硝苯地平扩血管作用强而反射性加快心率，不能终止室上速。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 14, "q": "急性心肌梗死引起室性心动过速首选药物是", "b": ["利多卡因", "维拉帕米", "普萘洛尔", "奎尼丁", "索他洛尔"], "a": "A", "e": "利多卡因（ⅠB）只作用于希-浦系统与心室肌，起效快、不抑制心肌收缩力与血压，对缺血心肌的室性心律失常为首选。维拉帕米、普萘洛尔抑制心脏，急性心梗伴心功能不全时慎用；奎尼丁可致低血压与奎尼丁晕厥。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 15, "q": "早期用于心肌梗死患者可防止室颤发生的药物", "b": ["利多卡因", "普萘洛尔", "维拉帕米", "苯妥英钠", "奎尼丁"], "a": "A", "e": "急性心梗早期缺血心肌易发生室性异位节律并演变为室颤，利多卡因抑制缺血区浦氏纤维自律性、提高室颤阈，故用于预防与终止室颤（书内按经典表述；现行指南已不主张常规预防性用药）。苯妥英钠主要用于强心苷中毒，奎尼丁、维拉帕米不用于此。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 16, "q": "利多卡因对下列哪种心律失常无效", "b": ["室颤", "室性早搏", "室上性心动过速", "心肌梗死所致的室性早搏", "强心苷中毒所致的室性早搏"], "a": "C", "e": "利多卡因只作用于希-浦系统与心室肌，对心房肌作用极弱，故对室上性心动过速、房颤、房扑无效（此类宜用维拉帕米、普萘洛尔或强心苷）。室颤、各类室性早搏（含心梗与强心苷中毒所致）均有效。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 17, "q": "治疗心室纤颤的首选药物是", "b": ["普萘洛尔", "维拉帕米", "利多卡因", "胺碘酮", "奎尼丁"], "a": "C", "e": "室颤首要处理是非同步电除颤，药物上首选利多卡因抑制缺血心肌的室性异位节律、提高室颤阈并防止复颤（胺碘酮用于电除颤无效的难治性室颤，书内仍以利多卡因为首选）。普萘洛尔、维拉帕米、奎尼丁均不能终止室颤。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 18, "q": "有抗胆碱作用，可加快房室传导，引起心室率过快，故在用其治疗房扑或房颤时应先用强心苷抑制房室结、减慢传导，以防止引起心室率过快的药物是", "b": ["利多卡因", "美西律", "氟卡尼", "奎尼丁", "普萘洛尔"], "a": "D", "e": "奎尼丁阻断 M 受体能加快房室结传导，房颤/房扑复律时大量房性冲动可突然下传致心室率骤增，故须先用强心苷（或 β 阻断药）抑制房室结。利多卡因、美西律对房室结影响小；普萘洛尔本身就减慢传导。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 19, "q": "血浆 t½ 长达 40 天，起效慢，作用强，持续时间长，易蓄积中毒的广谱抗心律失常药为", "b": ["利多卡因", "维拉帕米", "普罗帕酮", "胺碘酮", "普鲁卡因胺"], "a": "D", "e": "胺碘酮高度脂溶性、组织分布广，血浆半衰期长达数十日（约 40 天），需给负荷量方在数日至数周起效，停药后作用可维持 1～3 个月，故易蓄积中毒（甲状腺、肺、角膜、皮肤）。利多卡因 t½ 仅约 1.5～2 h 且只能静注，普罗帕酮 t½ 数小时。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 20, "q": "肝药酶诱导剂苯巴比妥等可加速哪种药物的代谢而减弱其抗心律失常作用", "b": ["奎尼丁", "普鲁卡因胺", "普罗帕酮", "维拉帕米", "胺碘酮"], "a": "A", "e": "奎尼丁几乎全部经肝 CYP3A4 代谢，苯巴比妥等酶诱导剂可使其血药浓度显著下降而失效（反之红霉素、西咪替丁等酶抑制剂会升高其浓度而致中毒）。普鲁卡因胺以肾排泄与肝乙酰化为主，受酶诱导影响小。", "t": "单选", "s": 1, "g": "抗心律失常药"}, {"id": 21, "q": "可引起金鸡纳反应（耳鸣、耳聋、头晕、恶心、呕吐等）的抗心律失常药", "b": ["丙吡胺", "普鲁卡因胺", "妥卡尼", "奎尼丁", "氟卡尼"], "a": "D", "e": "金鸡纳反应是奎尼丁（金鸡纳生物碱）的特征性毒性，多见于用药后剂量偏大或敏感者；重者可出现奎尼丁晕厥（尖端扭转型室速）。普鲁卡因胺的特征是药热、粒细胞减少与红斑性狼疮样综合征。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 22, "q": "易引起药热、粒细胞减少和红斑性狼疮综合征等过敏反应的抗心律失常药", "b": ["普鲁卡因胺", "维拉帕米", "利多卡因", "普罗帕酮", "普萘洛尔"], "a": "A", "e": "普鲁卡因胺长期应用（慢乙酰化者、大剂量）易致药热、粒细胞减少及狼疮样综合征（关节痛、抗核抗体阳性），需定期查血象与 ANA。利多卡因毒性以中枢（眩晕、嗜睡、惊厥）为主。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 23, "q": "禁用于前列腺肥大患者的抗心律失常药为", "b": ["丙吡胺", "维拉帕米", "美西律", "氟卡尼", "苯妥英钠"], "a": "A", "e": "丙吡胺抗胆碱作用在Ⅰ类药中最强，可致口干、便秘、尿潴留并升高眼压，故前列腺肥大（排尿困难）与青光眼患者禁用。美西律、氟卡尼、苯妥英钠、维拉帕米无明显抗胆碱作用。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 24, "q": "禁用于慢性阻塞性支气管病变者的抗心律失常药", "b": ["维拉帕米", "普萘洛尔", "普鲁卡因胺", "利多卡因", "苯妥英钠"], "a": "B", "e": "普萘洛尔为非选择性 β 阻断药，阻断支气管 β₂ 受体可诱发支气管痉挛，哮喘与慢性阻塞性肺病禁用（必需时选用阿替洛尔、美托洛尔等 β₁ 选择性药）。其余各药对支气管张力无明显影响。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 25, "q": "可引起甲状腺功能紊乱的抗心律失常药", "b": ["普萘洛尔", "维拉帕米", "普罗帕酮", "胺碘酮", "普鲁卡因胺"], "a": "D", "e": "胺碘酮分子含碘量高且结构类似甲状腺素，长期应用可致甲状腺功能减退或甲亢，并可引起间质性肺炎与肺纤维化、角膜微粒沉积。普萘洛尔只用于甲亢时控制症状，不引起甲功紊乱。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 26, "q": "下列抗心律失常药不良反应中，哪一项叙述是错误的", "b": ["丙吡胺可致口干、便秘及尿潴留", "普鲁卡因胺可引起药热，粒细胞减少", "利多卡因可引起红斑性狼疮样综合征", "普罗帕酮可减弱心肌收缩力，诱发急性左心衰竭，或心源性休克", "胺碘酮可引起间质性肺炎、肺泡纤维化"], "a": "C", "e": "红斑性狼疮样综合征是普鲁卡因胺的特征性不良反应，而非利多卡因；利多卡因的毒性表现为中枢神经系统症状与心脏抑制。A（丙吡胺抗胆碱作用）、B、D（普罗帕酮负性肌力）、E（胺碘酮肺毒性）均正确。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 27, "q": "下列抗心律失常药与其不良反应／作用的配对，除哪一项外均正确\n（原题英文：Each of the following antiarrhythmic agents is correctly matched with an appropriate untoward effect EXCEPT）", "b": ["奎尼丁——金鸡纳反应", "普鲁卡因胺——静脉注射可致低血压", "利多卡因——系统性红斑狼疮样综合征", "维拉帕米——阻滞开放与失活状态的钙通道", "索他洛尔——阻滞快速外向钾电流"], "a": "C", "e": "红斑狼疮样综合征（药热、关节痛、抗核抗体阳性）是普鲁卡因胺的特征性毒性，与利多卡因无关；利多卡因的不良反应以中枢症状（眩晕、嗜睡、惊厥）与心脏抑制为主。A、B、D、E 配对正确（索他洛尔为Ⅲ类兼 β 阻断药，阻滞 I_Kr）。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 28, "q": "静脉注射过快可使房室传导阻滞、心肌收缩力下降的钙拮抗剂是", "b": ["硝苯地平", "维拉帕米", "尼莫地平", "非洛地平", "普尼拉明"], "a": "B", "e": "维拉帕米对窦房结、房室结与心肌的抑制最强，静注过快可致严重房室传导阻滞、心收缩力骤降甚至心脏停搏，须缓慢推注并备钙剂。硝苯地平、尼莫地平、非洛地平以血管为主，反而反射性兴奋心脏。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 29, "q": "维拉帕米不能用于治疗", "b": ["心绞痛", "慢性心功能不全", "高血压", "室上性心动过速", "心房纤颤"], "a": "B", "e": "维拉帕米阻断 L 型钙通道，对心脏的负性肌力作用最强，可进一步降低已衰竭心室的泵血功能，故禁用于严重慢性心功能不全。心绞痛（尤其变异型）、高血压、阵发性室上性心动过速（首选）、心房纤颤（减慢心室率）都是它的适应证。", "t": "单选", "s": 2, "g": "抗心律失常药"}, {"id": 30, "q": "强心苷治疗心房颤动的主要机制是", "b": ["抑制窦房结", "缩短心房有效不应期", "减慢房室传导", "加强浦肯野纤维自律性", "延长心房有效不应期"], "a": "C", "e": "强心苷兴奋迷走神经并直接抑制房室结，延长房室结 ERP、减慢传导，使大量房性异位冲动被阻滞于房室结而不能下传，心室率因此得到控制（它并不转复房颤）。缩短心房 ERP 只是其心房电生理效应，反使房颤更\"碎\"，不是治疗依据；加强浦氏纤维自律性是其中毒表现。", "t": "单选", "s": 3, "g": "强心苷与心律失常"}, {"id": 31, "q": "强心苷引起心律失常最为常见的是", "b": ["室上性心动过速", "心脏传导阻滞", "室性心动过速", "窦性心动过缓", "室性早搏"], "a": "E", "e": "中毒最常见、也最早出现的是室性早搏，可呈二联律、三联律，其机制为浦氏纤维自律性增高与后除极。室上性心动过速伴房室传导阻滞虽较具特征性但发生率低；窦缓与传导阻滞属缓慢型中毒表现。", "t": "单选", "s": 3, "g": "强心苷与心律失常"}, {"id": 32, "q": "洋地黄中毒出现室性心动过速时宜选", "b": ["氯化钠", "阿托品", "苯妥英钠", "呋塞米", "硫酸镁"], "a": "C", "e": "强心苷中毒所致快速型室性心律失常首选苯妥英钠（或利多卡因）：苯妥英钠与强心苷竞争 Na⁺,K⁺-ATP 酶，并能改善房室传导而不加重阻滞。阿托品用于缓慢型（窦缓、传导阻滞）；呋塞米排钾会加重中毒；硫酸镁仅在并发尖端扭转型室速时辅助使用。", "t": "单选", "s": 3, "g": "强心苷与心律失常"}, {"id": 33, "q": "使用强心苷引起心脏房室传导阻滞时，除停用强心苷及排钾药外，应给予", "b": ["口服氯化钾", "苯妥英钠", "利多卡因", "普萘洛尔", "阿托品或异丙肾上腺素"], "a": "E", "e": "房室传导阻滞属缓慢型中毒，应停药并用阿托品解除迷走张力，必要时以异丙肾上腺素改善传导。此时补钾（A）与苯妥英钠、利多卡因（B、C，用于快速型）以及普萘洛尔（D，进一步抑制传导）均可加重阻滞，均不宜。", "t": "单选", "s": 3, "g": "强心苷与心律失常"}, {"id": 34, "q": "强心苷中毒引起快速型心律失常，下述哪一项治疗措施是错误的", "b": ["停药", "给氯化钾", "用苯妥英钠", "给呋塞米", "给考来烯胺，以打断强心苷的肝肠循环"], "a": "D", "e": "呋塞米排钠利尿同时排钾，低血钾会增强强心苷与 Na⁺,K⁺-ATP 酶的结合，明显加重中毒，属错误措施。停药、补钾、苯妥英钠（或利多卡因）为常规治法；考来烯胺在肠道结合强心苷、打断肝肠循环，可加速其清除。", "t": "单选", "s": 3, "g": "强心苷与心律失常"}, {"id": 35, "q": "强心苷中毒出现哪种情况不宜给予氯化钾", "b": ["室性早搏", "房室传导阻滞", "室性心动过速", "二联律", "室上性心动过速"], "a": "B", "e": "K⁺ 与强心苷竞争 Na⁺,K⁺-ATP 酶，对室性早搏、二联律、室速、室上速等快速型中毒有效；但高血钾本身抑制房室与浦氏纤维传导，已出现房室传导阻滞者补钾会加重阻滞，应停药并改用阿托品或异丙肾上腺素。", "t": "单选", "s": 3, "g": "强心苷与心律失常"}, {"id": 36, "q": "治疗地高辛所致心律失常，下列措施除哪项外均可采用\n（原题英文：All of the following measures can be taken in the treatment of digoxin-induced arrhythmias EXCEPT）", "b": ["停用地高辛", "给予奎尼丁", "给予苯妥英钠", "给予利多卡因", "给予地高辛抗体 Fab 片段"], "a": "B", "e": "奎尼丁使地高辛血药浓度成倍升高并加重房室传导抑制，用于地高辛中毒性心律失常属禁忌。其余均正确：停药为第一步，苯妥英钠与利多卡因用于快速型室性心律失常（苯妥英钠还与强心苷竞争 Na⁺,K⁺-ATP 酶），严重病例可用地高辛抗体 Fab 片段特异性结合游离药物。", "t": "单选", "s": 3, "g": "强心苷与心律失常"}, {"id": 37, "q": "下列哪个药物能增强 digoxin（地高辛）的毒性", "b": ["氯化钾", "考来烯胺", "苯妥英钠", "螺内酯", "奎尼丁"], "a": "E", "e": "奎尼丁可使地高辛血药浓度升高约一倍（减少其分布容积、抑制肾小管分泌与 P-糖蛋白介导的排泄），合用极易中毒，故为增强毒性的药物。氯化钾与苯妥英钠是强心苷中毒的治疗药，考来烯胺在肠道结合强心苷、打断肝肠循环而加速清除，螺内酯保钾可减轻低钾所致毒性。", "t": "单选", "s": 4, "g": "强心苷与心律失常"}, {"id": 38, "q": "某男，60 岁，因心房纤颤入院治疗，应用地高辛后心室率得到控制，并以 0.5 mg/d 地高辛维持。由于病人有高血压心绞痛史，遂考虑应用防治心绞痛药物，但用药期间病人出现室性早搏，你认为是哪种药引起地高辛中毒？", "b": ["硝酸甘油", "普萘洛尔", "硝酸异山梨酯", "维拉帕米", "美托洛尔"], "a": "D", "e": "维拉帕米可减少地高辛的肾与非肾清除、抑制 P-糖蛋白，使其血药浓度升高约 50%～100%，并协同抑制房室结，合用后易出现地高辛中毒（室性早搏、传导阻滞）。硝酸甘油与硝酸异山梨酯不影响地高辛浓度；普萘洛尔、美托洛尔主要表现为心动过缓，与地高辛的相互作用远不及维拉帕米显著。", "t": "单选", "s": 4, "g": "强心苷与心律失常"}, {"id": 39, "q": "某心衰病人以地高辛加呋塞米治疗，对该病人应特别注意", "b": ["观察心率变化", "补充钾盐", "限制钠盐", "检测心电图", "神经精神症状"], "a": "B", "e": "呋塞米排钠利尿同时大量排钾，低血钾使强心苷与 Na⁺,K⁺-ATP 酶的结合增强，极易诱发地高辛中毒（室性早搏、传导阻滞），故两药合用最需警惕的是失钾，应补钾或加用螺内酯等保钾利尿药。监测心率与心电图当然重要，但属中毒已发生后的观察，关键预防措施是补钾。", "t": "单选", "s": 4, "g": "强心苷与心律失常"}, {"id": 40, "q": "下列哪种药物可用于治疗心动过速\n（原题英文：Which one of the following drugs is useful in treating tachycardia?）", "b": ["酚苄明", "异丙肾上腺素", "酚妥拉明", "普萘洛尔", "哌唑嗪"], "a": "D", "e": "普萘洛尔阻断心脏 β₁，减慢心率、抑制传导，用于室上性及室性心动过速。B 异丙肾上腺素本身加快心率；A 酚苄明、C 酚妥拉明、E 哌唑嗪为 α 受体阻断药，降压时常反射性引起心动过速（酚妥拉明尤为明显），不能用于控制心率。", "t": "单选", "s": 5, "g": "综合应用"}, {"id": 41, "q": "下列何药用于Ⅱ、Ⅲ度房室传导阻滞", "b": ["去甲肾上腺素", "肾上腺素", "多巴胺", "异丙肾上腺素", "麻黄碱"], "a": "D", "e": "异丙肾上腺素激动心脏 β₁，加速房室传导、缩短不应期，可用于Ⅱ、Ⅲ度房室传导阻滞（舌下或静滴），心搏骤停时也用于复苏。A、C、E 以升压为主，对传导的改善不显著；B 肾上腺素主要用于心脏骤停与过敏性休克，不作传导阻滞的常规用药。", "t": "单选", "s": 5, "g": "综合应用"}, {"id": 42, "q": "过量最易引起心动过速、心室颤动的药物是", "b": ["肾上腺素", "麻黄碱", "异丙肾上腺素", "多巴胺", "阿拉明"], "a": "A", "e": "肾上腺素激动心脏 β₁，使心肌收缩力增强、传导加速、心率加快，同时提高心肌代谢与耗氧量，过量或静脉注射过快最易诱发心动过速甚至心室颤动（故禁与氯丙嗪、洋地黄等合用致敏时）。C 异丙肾上腺素虽也兴奋心脏，但其主要危险是心律失常而非典型室颤；B 麻黄碱作用温和持久、E 阿拉明（间羟胺）以缩血管为主，D 多巴胺治疗量对心率影响较小。", "t": "单选", "s": 5, "g": "综合应用"}, {"id": 43, "q": "在长期用药的过程中，突然停药易引起心动过速，这种药物最可能是", "b": ["哌唑嗪", "肼屈嗪", "普萘洛尔", "甲基多巴", "利血平"], "a": "C", "e": "长期 β 阻断使受体数目上调、敏感性增高，骤停普萘洛尔后对儿茶酚胺反应过强，出现反跳性心动过速、血压升高，甚至心绞痛发作或心梗，故应逐日减量、1～2 周内停用。甲基多巴、可乐定骤停以血压反跳为主，哌唑嗪、肼屈嗪骤停不引起心动过速性反跳。", "t": "单选", "s": 5, "g": "综合应用"}, {"id": 44, "q": "一中年女性，因频发房性早搏服用普萘洛尔治疗两月余，近日感病情好转而擅自停药，出现心慌、心律不齐加重，此现象属于", "b": ["药物的副作用", "药物的毒性作用", "药物的后遗效应", "特异质反应", "停药反应"], "a": "E", "e": "长期用 β 受体阻断药后骤然停药使原有疾病反跳加重，属停药反应（反跳现象），机制是长期阻断使 β 受体向上调节、数目增多，停药后对内源性儿茶酚胺反应性亢进。C 后遗效应指停药后血药浓度已降至阈浓度以下的**残留药理效应**（如次晨宿醉），而本例是原病加重而非药物残留作用；A、B 均发生在用药期间。", "t": "单选", "s": 5, "g": "综合应用"}, {"id": 45, "q": "女，60 岁，患高血压性心脏病多年，每当劳累、激动时可发生心绞痛，近几日血压不高，但心绞痛加重，并有心律失常，宜选用", "b": ["硝酸甘油＋硝酸异山梨酯", "维拉帕米＋普萘洛尔", "地尔硫䓬＋普洛尔", "硝酸甘油＋普萘洛尔", "硝酸异山梨酯"], "a": "D", "e": "劳累、激动诱发者为劳力型（稳定型）心绞痛，普萘洛尔降低耗氧并控制心律失常，硝酸甘油缩小室壁张力、扩张冠脉；两药合用可互相抵消不利作用——硝酸酯反射性加快心率被普萘洛尔取消，普萘洛尔所致心室容积增大、射血时间延长被硝酸酯抵消。A 为同类硝酸酯叠加，只增加耐受与反射性心动过速；B、C 中钙拮抗药与普萘洛尔对窦房结、房室结与心肌的抑制作用叠加，易致心动过缓、传导阻滞与心衰（维拉帕米尤忌与普萘洛尔合用）。", "t": "单选", "s": 6, "g": "综合应用"}, {"id": 46, "q": "女，40 岁，10 余年前曾因心肌炎治疗休息后身体一直健康，近 3 天常常原因不明突然心慌、气短，数分钟后突然好转，一天数次，发作时乏力、胸闷、伴心绞痛，发作停止后无明显不适。心电图显示无 P 波。初步印象阵发性室上性心动过速，宜选药物", "b": ["普鲁卡因胺", "普罗帕酮", "索他洛尔", "硝苯地平", "维拉帕米"], "a": "E", "e": "突发突止、心电图无（正常）P 波提示经房室结折返的阵发性室上性心动过速，静脉注射维拉帕米延长房室结 ERP、减慢传导，可迅速终止发作，为经典首选。普鲁卡因胺主要用于室性心律失常；索他洛尔延长 APD、有致尖端扭转型室速之虞；硝苯地平反射性加快心率，不能终止室上速。", "t": "单选", "s": 6, "g": "综合应用"}, {"id": 47, "q": "女，38 岁，患者曾有甲状腺功能亢进，内科治疗 5 年后症状消失。近几日因与丈夫吵架，夜不能眠，昨日起心慌、胸闷、不安。体检见心率 160 次/分，心电图显示窦性心律不齐，心肌缺血。该病人抗心律失常宜选用", "b": ["苄普地尔", "利多卡因", "普鲁卡因胺", "胺碘酮", "普萘洛尔"], "a": "E", "e": "情绪激动、失眠所致交感张力增高，表现为窦性心动过速伴心肌缺血，普萘洛尔阻断心脏 β₁ 受体、降低窦房结自律性，同时因减慢心率、延长舒张期而改善心肌供血，最对病机。利多卡因、普鲁卡因胺主要用于室性心律失常且对窦房结无作用；胺碘酮毒性大、不作首选；苄普地尔抑制心脏且已少用。", "t": "单选", "s": 6, "g": "综合应用"}, {"id": 48, "q": "男，60 岁，高血压病史 20 年，时夜间出现胸闷，最近频繁出现阵发性室上性心动过速，宜选用", "b": ["硝苯地平", "胺碘酮", "美西律", "维拉帕米", "心律平"], "a": "D", "e": "维拉帕米延长房室结 ERP、减慢传导，是终止阵发性室上性心动过速的经典首选，同时又能降低血压，一药兼顾本例的 20 年高血压。硝苯地平反射性加快心率；美西律（ⅠB）只对室性心律失常有效；心律平（普罗帕酮）虽也能终止室上速，但明显抑制传导与心肌收缩力，老年高血压心脏病患者不如维拉帕米适宜；胺碘酮毒性大，不作首选。", "t": "单选", "s": 6, "g": "综合应用"}];
+const sections=[{"d": 1, "title": "抗心律失常药", "unit": "分类与作用机制", "p": "01"}, {"d": 1, "title": "抗心律失常药", "unit": "药物特点与临床应用", "p": "02"}, {"d": 1, "title": "抗心律失常药", "unit": "不良反应与禁忌证", "p": "03"}, {"d": 1, "title": "强心苷与心律失常", "unit": "房颤与强心苷中毒", "p": "04"}, {"d": 1, "title": "强心苷与心律失常", "unit": "联合用药与相互作用", "p": "05"}, {"d": 1, "title": "综合应用", "unit": "心动过速与传导阻滞", "p": "06"}, {"d": 1, "title": "综合应用", "unit": "病例选药", "p": "07"}];
+const pos=new Map(data.map((q,i)=>[q.id,i])), groups=sections.map((s,i)=>data.filter(q=>q.s===i));
+const $=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icons={book:'M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21',error:'M12 7v6m0 4h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',star:'M12 2l3 6.5 7 1-5 4.9 1.2 7-6.2-3.3-6.2 3.3L7 14.4 2 9.5l7-1Z',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',ok:'M4 12l5 5L20 6',x:'M6 6l12 12M6 18L18 6',retry:'M3 11a9 9 0 1 1 2 7M3 4v7h7',grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',random:'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3',search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6'};
+const ic=(key)=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[key]+'"/></svg>';
+const btn=(act,txt,cls='',dis=false,label='')=>'<button type="button" data-act="'+act+'" class="'+cls+'" '+(dis?'disabled ':'')+(label?'aria-label="'+label+'"':'')+'>'+txt+'</button>';
+const oldKey='pharm-antiarrhythmia-oct05-v1',db=oldKey+'-ordered',letters='ABCDEFG',modes=['练习','错题','收藏'], obj=id=>data[pos.get(id)], dim=(list,key)=>[...new Set(list.map(d=>d[key]))];
+let st={topic:'',part:-1,pending:{},type:'',mode:0,shuffle:false,index:0,order:[],stars:{},marks:{},round:{},home:null,history:{}},memory=false;
+function warning(){memory=true;$('warn').textContent='当前浏览器无法保存进度，关闭页面前请保留本次练习。'}
+try{
+ let d=JSON.parse(localStorage.getItem(db));
+ if(d&&d.n===data.length)Object.assign(st,d);
+ else{
+ let prev=JSON.parse(localStorage.getItem(oldKey));
+ if(prev && prev.n===data.length){
+ for(let k of ['marks','stars','history','fresh'])if(prev[k])st[k]=prev[k];
+ for(let [id,entry] of Object.entries(prev.round||{}))if(entry.sel&&!entry.done&&!st.history[id])st.pending[id]=entry;
+ }
+ }
+}catch{warning()}
+function save(){try{if(!memory)localStorage.setItem(db,JSON.stringify({...st,n:data.length}))}catch{warning()}}
+function candidates(){return data.filter(q=>(!st.topic||st.topic===q.g)&&(st.part<0||st.part===q.s)&&(!st.type||st.type===q.t))}
+function pick(unseen=true){
+ let arr=candidates().filter(q=>!st.mode||(st.mode===1?st.marks[q.id]===false:st.stars[q.id])).map(q=>q.id);
+ if(st.shuffle)for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+ st.order=arr;st.round=st.mode?{}:{...st.pending,...st.history};st.index=0;
+ if(unseen&&!st.mode){let n=arr.findIndex(id=>st.fresh?.includes(id)||st.marks[id]===undefined);if(n>=0)st.index=n}
+ save()
+}
+if(!st.order.length)pick();
+for(const n of ['全部题型','单选','多选'])$('type').add(new Option(n,n==='全部题型'?'':n))
+$('type').onchange=()=>{st.type=$('type').value;st.home=null;pick();render(true)}
+function pageText(s){return s.p}
+
+function titleOf(s){return '专题 '+s.p}
+function scope(){
+ let s=sections[st.part];
+ $('topic').innerHTML=ic('book')+'<span>'+esc(s?titleOf(s)+'　'+s.unit:st.topic||'按专题练习')+'</span><i>⌄</i>';
+ $('type').value=st.type;
+}
+function current(){return obj(st.order[st.index])}
+function status(id){return st.round[id]?.done?st.round[id].correct:st.mode||st.fresh?.includes(id)?undefined:st.marks[id]}
+function stats(){
+ let n=st.order.length,c=st.order.filter(i=>status(i)===true).length,w=st.order.filter(i=>status(i)===false).length;
+ return {n,c,w,track:'<div class="track"><i style="width:'+100*c/(n||1)+'%"></i><u style="width:'+100*w/(n||1)+'%"></u></div>',rate:c+w?Math.round(c/(c+w)*100)+'%':'—'}
+}
+let pg=0;
+function grid(start,end){return '<div class="grid">'+st.order.slice(start,end).map((id,j)=>{let v=status(id);return btn('go:'+ (j+start),j+start+1,'cell '+(v===true?'right':v===false?'bad':'')+(st.stars[id]?' fav':'')+(j+start===st.index?' here':''),false,'第'+(j+start+1)+'题')}).join('')+'</div>'}
+function side(){
+ let {n,c,w,rate,track}=stats();let np=Math.ceil(n/25);
+ $('side').innerHTML='<div class="row"><h3>练习进度</h3><span class="caption">'+(c+w)+' / '+n+'</span></div><div class="summary"><div><b class="green">'+c+'</b><span>答对</span></div><div><b class="red">'+w+'</b><span>答错</span></div><div><b>'+rate+'</b><span>正确率</span></div></div>'+track+'<hr><div class="row"><h3>答题卡</h3><div class="flex pager">'+btn('page:-1',ic('left'),'plain',pg===0,'上一组')+'<span class="caption">'+(np?pg+1:0)+' / '+np+'</span>'+btn('page:1',ic('right'),'plain',pg+1>=np,'下一组')+'</div></div>'+grid(pg*25,pg*25+25)+'<div class="end">'+btn('gap','跳到未答题','link',!n)+btn('reset',ic('retry')+'重练本组','link',!n)+'</div>'
+}
+function render(move=false){
+ pg=Math.floor(st.index/25);scope();save();
+ $('count').textContent='共 '+data.length+' 题';
+ const pool=candidates(),ns=[pool.length,pool.filter(q=>st.marks[q.id]===false).length,pool.filter(q=>st.stars[q.id]).length];
+ $('modes').innerHTML=modes.map((m,i)=>btn('mode:'+i,ic(['book','error','star'][i])+m+' <small>'+ns[i]+'</small>','mode '+(st.mode===i?'on':''))).join('');
+ $('menu').innerHTML=btn('search',ic('search')+'搜题','plain')+btn('shuffle',ic('random')+(st.shuffle?'已乱序':'乱序'),st.shuffle?'active':'')+btn('board',ic('grid')+'答题卡','fold');
+ side();
+ let q=current();if(!q){$('quiz').innerHTML='<div class="empty">'+ic(['book','ok','star'][st.mode])+'<h2>'+['没有匹配的题目','当前范围没有错题','当前范围没有收藏'][st.mode]+'</h2>'+btn('all','返回全部练习','primary')+'</div>';return}
+ let id=q.id,r=st.round[id]||{},sel=r.sel||'',n=st.order.length,multi=q.t==='多选',star=st.stars[id],flag=r.done,open=flag;
+ let unit=sections[q.s],from=titleOf(unit);
+ let body='<div class="row"><div class="flex"><span class="label">'+q.t+'题'+'</span><span class="num"><b>'+(st.index+1)+'</b> / '+n+'</span></div>'+btn('star',ic('star')+(star?'已收藏':'收藏'),'plain star '+(star?'yes':''))+'</div><div class="fold bar" style="width:100%"><div style="width:100%">'+stats().track+'</div></div><div class="where"><span>'+from+'</span><span>'+esc(unit.unit)+'</span></div><h2>'+esc(q.q.split('\n')[0])+'</h2>'+(q.q.includes('\n（原题英文：')?'<details class="en"><summary>英文原题</summary>'+esc(q.q.split('原题英文：')[1].slice(0,-1))+'</details>':'');
+ {
+ body+='<div class="options">'+q.b.map((s,i)=>{let l=letters[i],yes=sel.includes(l),good=q.a.includes(l),color=flag?good?'right':yes?'bad':'':yes?'chosen':'';
+ return btn('opt:'+l,'<span class="letter">'+l+'</span><span>'+esc(s)+'</span>'+(color?flag?ic(color==='bad'?'x':'ok'):'<span class="pendingdot"></span>':''),'opt '+color,flag)
+ }).join('')+'</div>'
+ }
+ if(open){
+ body+='<div class="result" id="result" aria-live="polite"><strong class="'+(r.correct?'green':'red')+'">'+(r.correct?'回答正确':'回答有误')+'</strong>　题集答案 <b class="green">'+q.a+'</b>'+(r.correct?'':'　你的选择 <b class="red">'+sel+'</b>')+'<h3>解析</h3><p>'+esc(q.e)+'</p><div class="caption">'+esc(q.g)+'</div></div>'
+ }
+ let can=st.index<n-1;
+ let prev=btn('back',ic('left')+'上一题','',!st.index),nextBtn=btn('forward',(can?'下一题':'查看进度')+ic('right'),flag?'primary':'plain');
+ body+='<div class="row foot"><div class="flex">'+prev+(open?btn('retry','重做','plain'):nextBtn)+'</div>'+(open?nextBtn:btn('submit','提交答案','primary',!sel))+'</div>';
+ if(st.part>=0&&!can&&flag&&!st.mode){let next=nextUnit();if(next>=0)body+='<div class="nextline">'+btn('unit:'+next,'下一节　'+titleOf(sections[next])+'　'+esc(sections[next].unit)+ic('right'),'link')+'</div>'}
+ $('quiz').innerHTML=body;
+ document.querySelectorAll('#quiz .opt').forEach((b,i)=>b.setAttribute('aria-pressed',String(sel.includes(letters[i]))));
+
+ if(move)window.scrollTo(0,0)
+}
+
+const dlg=$('modal');
+function modal(title,body){dlg.classList.toggle('course',title==='按专题练习');dlg.innerHTML='<div class="row"><h3>'+title+'</h3>'+btn('close',ic('x'),'plain',false,'关闭')+'</div>'+body;if(!dlg.open)dlg.showModal()}
+function nextUnit(){
+ return sections.findIndex((s,i)=>i>st.part&&groups[i].some(q=>!st.type||q.t===st.type))
+}
+function setUnit(i,whole){
+ st.part=whole?-1:i;st.topic=sections[i]?.title||'';
+ st.home=null;st.shuffle=false;
+ let allow=q=>(i<0||q.g===st.topic&&(whole||q.s===i));
+ if(!data.some(q=>allow(q)&&(!st.type||q.t===st.type)))st.type='';
+ if(!data.some(q=>allow(q)&&(!st.type||q.t===st.type)&&(!st.mode||(st.mode===1?st.marks[q.id]===false:st.stars[q.id]))))st.mode=0;
+ pick();render(true)
+}
+function course(){
+ let s='<div class="row booktop">'+btn('unit:-1','全部专题 · '+data.length+' 题',st.part<0&&!st.topic?'active':'')+'<span class="caption">已答 / 总题数</span></div><div class="syllabus">';
+ let cur=st.part>=0?st.part:current()?.s;
+ sections.forEach((part,i)=>{
+
+ if(!i||part.title!==sections[i-1].title)s+='<div class="row heading"><b>'+part.title+'</b>'+btn('group:'+i,'练本组 '+ic('right'),'link')+'</div>';
+ let pool=groups[i],c=pool.filter(q=>st.marks[q.id]!==undefined&&!st.fresh?.includes(q.id)).length;
+ s+=btn('unit:'+i,'<small>'+pageText(part)+'</small><span>'+esc(part.unit)+'</span><small>'+c+' / '+pool.length+'</small>','unit'+(cur===i?' active':''));
+ });
+ modal('按专题练习',s+'</div>');
+ let here=dlg.querySelector('.unit.active');if(here&&cur>2)here.scrollIntoView({block:'center'});
+}
+function search(){
+ modal('搜索题目','<input id="key" placeholder="输入题干或选项关键词" type="search" aria-label="关键词"><div class="list" id="hits"></div>');
+ const el=$('key');el.oninput=()=>{
+ let val=el.value.replace(/\s/g,'').toLowerCase(),found=data.filter(q=>(q.q+' '+q.b.join(' ')).replace(/\s/g,'').toLowerCase().includes(val));
+ $('hits').innerHTML=found.map(q=>btn('find:'+q.id,'<b>'+(pos.get(q.id)+1)+'</b> '+esc(q.q.slice(0,58))+(q.q.length>58?'…':''))).join('')||'<p>未找到匹配题目</p>'};el.oninput();el.focus()
+}
+function board(){
+ let {n,c,w,rate,track}=stats();modal(c+w===n?'本组已完成':'答题卡','<p class="small">已答 '+(c+w)+' / '+n+'　正确率 '+rate+'　<span class="green">答对 '+c+'</span>　<span class="red">答错 '+w+'</span></p>'+track+'<div class="list">'+grid(0,n)+'</div><div class="row">'+btn('reset','重练本组','plain',!n)+btn('gap','继续未答','primary',c+w>=n)+btn('mode:1','练错题','',!c&&!w&&!st.mode)+'</div>');
+ let here=dlg.querySelector('.here');if(here)here.scrollIntoView({block:'nearest'})
+}
+function restoreFilters(){scope()}
+function changeMode(m){
+ if(m&&!st.mode)st.home={index:st.index,round:st.round,order:st.order,shuffle:st.shuffle};
+ if(!m&&st.mode&&st.home){
+ let h=st.home;for(let id of Object.keys(h.round))if(h.round[id].done)delete h.round[id];h.round={...h.round,...st.history};
+ Object.assign(st,h);st.mode=0;st.home=null
+ }else{if(!m&&!st.mode)return;st.mode=m;pick()}
+}
+function go(i){if(i<0||i>=st.order.length)return;st.index=i;render(true)}
+function reveal(){render();requestAnimationFrame(()=>{let r=$('result');if(r&&r.getBoundingClientRect().bottom>innerHeight-65)window.scrollBy(0,Math.min(r.getBoundingClientRect().top-16,r.getBoundingClientRect().bottom-innerHeight+98))})}
+function action(key){
+ let [act,x]=key.split(':'),v=Number(x),q=current(),id=q?.id,r=st.round[id]||{};
+ if(dlg.open&&act!=='close')dlg.close();
+ if(act==='close')return dlg.close();
+ if(act==='course')return course()
+ if(act==='unit')return setUnit(v,false)
+ if(act==='group')return setUnit(v,true)
+ if(act==='search')return search();
+ if(act==='board')return board();
+ if(act==='mode'){changeMode(v);return render(true)}
+ if(act==='shuffle'){st.shuffle=!st.shuffle;pick(false);return render(true)}
+ if(act==='all'||act==='find'){
+ st.topic='';st.part=-1;st.type='';st.mode=0;st.shuffle=false;st.home=null;restoreFilters();pick();if(v){st.index=pos.get(v)}return render(true)}
+ if(!q)return;
+ if(act==='go')return go(v);
+ if(act==='page'){pg+=v;return side()}
+ if(act==='reset')return modal('重练本组？','<p>将重新开始本组练习，清除本组作答记录。保留收藏，错题答对后自动移出错题本。</p><div class="row">'+btn('close','取消')+btn('clear','确认重练','primary')+'</div>')
+ if(act==='clear'){for(let i of st.order){delete st.history[i];delete st.pending[i];}st.round={};st.index=0;st.home=null;st.fresh=[...new Set([...(st.fresh||[]),...st.order])];return render(true)}
+ if(act==='gap'){
+ for(let i=1;i<=st.order.length;i++){let j=(st.index+i)%st.order.length;if(status(st.order[j])===undefined)return go(j)}
+ return board()}
+ if(act==='back')return go(st.index-1)
+ if(act==='forward')return st.index+1===st.order.length?board():go(st.index+1)
+ if(act==='star'){st.stars[id]=!st.stars[id];return render()}
+ if(act==='retry'){st.fresh=[...new Set([...(st.fresh||[]),id])];delete st.history[id];delete st.pending[id];delete st.round[id];return render(true)}
+ if(r.done)return;
+ st.round[id]=r;
+
+ if(act==='opt'&&letters.indexOf(x)>=0&&letters.indexOf(x)<q.b.length){
+ let set=r.sel||'';
+ r.sel=set.includes(x)?set.replace(x,''):q.t==='多选'?[...set,x].sort().join(''):x;
+ if(!st.mode)st.pending[id]={...r};
+ return render()
+ }
+ if(act==='submit'&&r.sel){
+ r.done=true;r.correct=r.sel===q.a;st.marks[id]=r.correct;st.history[id]={...r};delete st.pending[id];
+ if(st.fresh)st.fresh=st.fresh.filter(i=>i!==id);
+ return reveal()
+ }
+}
+document.addEventListener('click',ev=>{let b=ev.target.closest('button[data-act]');if(b&&!b.disabled)action(b.dataset.act);else if(ev.target===dlg){let r=dlg.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dlg.close()}})
+document.addEventListener('keydown',e=>{
+ if(dlg.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||!current())return;
+ let k=e.key,q=current(),r=st.round[q.id]||{},a='';
+ if(k==='ArrowLeft')a='back';if(k==='ArrowRight')a='forward';
+ if(/^[a-gA-G]$/.test(k))a='opt:'+k.toUpperCase();
+ if(k==='Enter'&&e.target.tagName!=='BUTTON')a=r.done?'forward':'submit';
+ if(a){e.preventDefault();action(a)}
+})
+render()
+</script></body></html>

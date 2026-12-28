@@ -1,0 +1,11 @@
+/*
+!/.gitignore
+!/.github/
+!/site/
+!/build.py
+!/AGENTS.md
+*.zip
+*.pdf
+*.docx
+*.xlsx
+.env*
