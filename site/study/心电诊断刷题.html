@@ -87,6 +87,7 @@ function side(){
  $('side').innerHTML='<div class="row"><h3>练习进度</h3><span class="caption">'+(c+w)+' / '+n+'</span></div><div class="summary"><div><b class="green">'+c+'</b><span>答对</span></div><div><b class="red">'+w+'</b><span>答错</span></div><div><b>'+rate+'</b><span>正确率</span></div></div>'+track+'<hr><div class="row"><h3>答题卡</h3><div class="flex pager">'+btn('page:-1',ic('left'),'plain',pg===0,'上一组')+'<span class="caption">'+(np?pg+1:0)+' / '+np+'</span>'+btn('page:1',ic('right'),'plain',pg+1>=np,'下一组')+'</div></div>'+grid(pg*25,pg*25+25)+'<div class="end">'+btn('gap','跳到未答题','link',!n)+btn('reset',ic('retry')+'重练本组','link',!n)+'</div>'
 }
 function render(move=false){
+ if(move)document.body.style.minHeight='';
  pg=Math.floor(st.index/25);scope();save();
  $('count').textContent='共 '+data.length+' 题';
  const pool=candidates(),ns=[pool.length,pool.filter(q=>st.marks[q.id]===false).length,pool.filter(q=>st.stars[q.id]).length];
@@ -158,7 +159,16 @@ function changeMode(m){
  Object.assign(st,h);st.mode=0;st.home=null
  }else{if(!m&&!st.mode)return;st.mode=m;pick()}
 }
-function go(i){if(i<0||i>=st.order.length)return;st.index=i;render(true)}
+function go(i){
+ if(i<0||i>=st.order.length)return;
+ const y=window.scrollY;
+ st.index=i;
+ render();
+ const quizTop=$('quiz').getBoundingClientRect().top+window.scrollY;
+ const target=Math.min(y,Math.max(0,quizTop-8));
+ document.body.style.minHeight=target?'calc(100dvh + '+Math.ceil(target)+'px)':'';
+ window.scrollTo(0,target);
+}
 function reveal(){render();requestAnimationFrame(()=>{let r=$('result');if(r&&r.getBoundingClientRect().bottom>innerHeight-65)window.scrollBy(0,Math.min(r.getBoundingClientRect().top-16,r.getBoundingClientRect().bottom-innerHeight+98))})}
 function action(key){
  let [act,x]=key.split(':'),v=Number(x),q=current(),id=q?.id,r=st.round[id]||{};
