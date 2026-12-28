@@ -11,6 +11,8 @@ if out.exists():
 shutil.copytree(src, out)
 (out/'.study-build').touch()
 library = []
+subjects = ['外科学总论', '循环系统', '呼吸系统', '泌尿系统']
+legacy = {'心电诊断刷题.html', '心脏与血管检查刷题.html', '药理学-抗心律失常药刷题.html'}
 study = out/'study'
 for f in sorted(study.rglob('*.html')):
     if any((p/'index.html').exists() and p/'index.html' != f
@@ -24,18 +26,25 @@ for f in sorted(study.rglob('*.html')):
     key = find(r"const oldKey='([^']+)',db=oldKey\+'-ordered'")
     count = len(json.loads(find(r'const data=(\[.*\]);', '[]'))) if key else 0
     path = quote(f.relative_to(out).as_posix())
-    category = f.relative_to(study).parts[0] if f.parent != study and f.name != 'index.html' else '学习'
+    rel = f.relative_to(study)
+    subject = rel.parts[0] if rel.parts[0] in subjects else find(r'<meta\s+name="subject"\s+content="([^"]+)"')
+    if rel.as_posix() in legacy:
+        subject = '循环系统'
+    if subject not in subjects:
+        raise ValueError(f'{rel} 请指定学科目录或 subject 元数据，可选 {subjects}')
+    category = subject
     for prefix, label in [('ecg-', '心电图'), ('cardiac-', '体格检查'), ('pharm-', '药理学')]:
         if key.startswith(prefix):
             category = label
-    library.append(dict(title=title, path=path, category=category, count=count,
+    library.append(dict(title=title, path=path, subject=subject, category=category, count=count,
                         key=key+'-ordered' if key else ''))
     if key:
-        s = s.replace('<svg class="logo"', '<a href="../" aria-label="返回学习中心" style="color:#10766b;text-decoration:none;padding:8px 5px 8px 0;font-size:22px">‹</a><svg style="display:none" class="logo"',1)
+        home = '../' * len(rel.parts)
+        s = s.replace('<svg class="logo"', f'<a href="{home}" aria-label="返回学习中心" style="color:#10766b;text-decoration:none;padding:8px 5px 8px 0;font-size:22px">‹</a><svg style="display:none" class="logo"',1)
     s = re.sub('<head>', '<head><meta name="robots" content="noindex">', s, count=1, flags=re.I)
     f.write_text(s,encoding='utf-8')
     print(title, count)
-(out/'library.js').write_text('const library='+json.dumps(library,ensure_ascii=False),encoding='utf-8')
+(out/'library.js').write_text('const library='+json.dumps(library,ensure_ascii=False)+';const subjects='+json.dumps(subjects,ensure_ascii=False),encoding='utf-8')
 digest = hashlib.sha256()
 files = ['./']
 for f in sorted(out.rglob('*')):
