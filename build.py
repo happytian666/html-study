@@ -1,6 +1,6 @@
 from pathlib import Path
 from urllib.parse import quote
-import re, json, hashlib, html, shutil
+import base64, re, json, hashlib, html, shutil
 
 root = Path(__file__).resolve().parent
 src, out = root/'site', root/'dist'
@@ -19,6 +19,23 @@ for f in sorted(study.rglob('*.html')):
            for p in f.parents if p.is_relative_to(study) and p != study):
         continue
     s = f.read_text(encoding='utf-8-sig')
+    # Keep the source usable as a single offline file. Publish the heavy
+    # image bank separately so questions can start before any image loads.
+    if f.relative_to(study).as_posix() == '呼吸系统/resp-quiz.html':
+        match = re.search(r'^const pics=(\{.*\});', s, re.M)
+        if not match:
+            raise ValueError('Missing respiratory quiz image map')
+        images = json.loads(match[1])
+        assets = f.parent / 'resp-quiz-images'
+        assets.mkdir(exist_ok=True)
+        for image_id, uri in images.items():
+            header, encoded = uri.split(',', 1)
+            ext = {'data:image/webp;base64': 'webp', 'data:image/jpeg;base64': 'jpg'}[header]
+            raw = base64.b64decode(encoded, validate=True)
+            filename = hashlib.sha256(raw).hexdigest()[:24] + '.' + ext
+            (assets / filename).write_bytes(raw)
+            images[image_id] = assets.name + '/' + filename
+        s = s[:match.start(1)] + json.dumps(images) + s[match.end(1):]
     def find(pattern, default=''):
         match = re.search(pattern, s, re.I)
         return match[1].strip() if match else default
